@@ -113,4 +113,6 @@ $promobogo_settings = wp_parse_args( $promobogo_settings, $promobogo_defaults );
         </p>
 
     </form>
+
+    <?php promobogo_render_pro_box(); ?>
 </div>

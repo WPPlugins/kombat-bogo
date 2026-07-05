@@ -4,7 +4,7 @@ Tags: woocommerce, bogo, buy one get one, promotions, discounts
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,22 @@ Want to offer "Buy 2, Get 1 Free" or "Buy product A → Get product B as a gift"
 * **Compatible** - WooCommerce 6.0+ and HPOS
 * **Customizable** - All texts and colors are editable
 
+= Kombat BOGO PRO =
+
+Need more power? **Kombat BOGO PRO** builds on the free version and unlocks:
+
+* **Unlimited offers running at the same time** (the free version runs one offer at a time)
+* **Percentage discounts** - give the second item at any % off, not only 100% free
+* **Scheduling** - set start and end dates for each offer
+* **Category rules** - apply BOGO to entire product categories
+* **Variable products** support
+* **Usage statistics** per offer
+* **Max gifts per order** limit
+
+Learn more: [Kombat BOGO PRO](https://webdesign-profesional.com/product/kombat-bogo-pro/)
+
+The free plugin is fully functional on its own - PRO is optional.
+
 == Installation ==
 
 1. Upload the `kombat-bogo` folder to `/wp-content/plugins/`
@@ -50,11 +66,15 @@ Want to offer "Buy 2, Get 1 Free" or "Buy product A → Get product B as a gift"
 
 = Does it work with variable products? =
 
-The plugin currently supports simple products only. Variable products with per-variation BOGO rules are not supported in this version.
+The free plugin supports simple products only. Variable product support is available in Kombat BOGO PRO.
 
 = Can I have multiple active rules at the same time? =
 
-Only one active rule at a time. Saving multiple rules is possible, but activating a new one will automatically deactivate the previous active rule.
+In the free version, only one active rule at a time. Saving multiple rules is possible, but activating a new one will automatically deactivate the previous active rule. Running multiple offers simultaneously is available in Kombat BOGO PRO.
+
+= Is there a PRO version? =
+
+Yes. Kombat BOGO PRO adds unlimited simultaneous offers, percentage discounts, scheduling, category rules, variable products and usage statistics. See [Kombat BOGO PRO](https://webdesign-profesional.com/product/kombat-bogo-pro/). The free plugin remains fully functional on its own.
 
 = How does the message appear to customers? =
 
@@ -81,6 +101,10 @@ Yes, the plugin declares full compatibility with WooCommerce's High-Performance 
 5. Gift automatically added to cart with FREE badge
 
 == Changelog ==
+
+= 1.2.0 =
+* Added a 'Kombat BOGO PRO' info box on the settings page and a 'Go PRO' link on the plugins list
+* Documented PRO features in the description and FAQ
 
 = 1.1.1 =
 * Security hardening: sanitize the request array before passing it to save-rule filters
