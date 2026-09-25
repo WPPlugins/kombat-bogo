@@ -3,7 +3,7 @@
  * Plugin Name: Kombat BOGO - Buy One Get One for WooCommerce
  * Plugin URI: https://webdesign-profesional.com/plugins/Kombat-BOGO
  * Description: Create "Buy X Get Y Free" promotions in your WooCommerce store. Simple, visual, ready to use.
- * Version: 1.2.0
+ * Version: 1.2.2
  * Author: ADAD Design
  * Author URI: https://webdesign-profesional.com
  * Text Domain: kombat-bogo
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Constante plugin
-define( 'PROMOBOGO_VERSION', '1.2.0' );
+define( 'PROMOBOGO_VERSION', '1.2.2' );
 define( 'PROMOBOGO_PLUGIN_FILE', __FILE__ );
 define( 'PROMOBOGO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PROMOBOGO_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -87,6 +87,39 @@ function promobogo_init() {
 add_action( 'plugins_loaded', 'promobogo_init', 20 );
 
 /**
+ * Default customer-facing texts.
+ *
+ * @return array
+ */
+function promobogo_default_texts() {
+    return array(
+        'product_message'       => __( '🎁 Buy {buy_qty} and get {get_qty} FREE!', 'kombat-bogo' ),
+        'cart_message_progress' => __( '🎁 Add {remaining} more to get your free gift!', 'kombat-bogo' ),
+        'cart_message_success'  => __( '🎉 Congratulations! You\'ve unlocked your free gift!', 'kombat-bogo' ),
+        'gift_label'            => __( '🎁 FREE GIFT', 'kombat-bogo' ),
+        'free_text'             => __( 'FREE', 'kombat-bogo' ),
+        'savings_label'         => __( '🎁 You saved', 'kombat-bogo' ),
+        'status_label'          => __( 'Status', 'kombat-bogo' ),
+    );
+}
+
+/**
+ * Get a customer-facing text: the value saved in Settings, or the
+ * (translatable) default when the field is missing or empty.
+ *
+ * @param string $key Setting key.
+ * @return string
+ */
+function promobogo_get_text( $key ) {
+    $settings = get_option( 'promobogo_settings', array() );
+    if ( isset( $settings[ $key ] ) && '' !== trim( (string) $settings[ $key ] ) ) {
+        return (string) $settings[ $key ];
+    }
+    $defaults = promobogo_default_texts();
+    return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
+}
+
+/**
  * Activare plugin
  */
 function promobogo_activate() {
@@ -100,6 +133,7 @@ function promobogo_activate() {
             'gift_label'              => __( '🎁 FREE GIFT', 'kombat-bogo' ),
             'message_color'           => '#10b981',
         );
+        $defaults = array_map( 'wp_encode_emoji', $defaults );
         update_option( 'promobogo_settings', $defaults );
     }
 

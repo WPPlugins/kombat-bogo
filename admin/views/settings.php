@@ -10,15 +10,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $promobogo_settings = get_option( 'promobogo_settings', array() );
-$promobogo_defaults = array(
-    'enable_plugin'         => 'yes',
-    'product_message'       => __( '🎁 Buy {buy_qty} and get {get_qty} FREE!', 'kombat-bogo' ),
-    'cart_message_progress' => __( '🎁 Add {remaining} more to get your free gift!', 'kombat-bogo' ),
-    'cart_message_success'  => __( '🎉 Congratulations! You\'ve unlocked your free gift!', 'kombat-bogo' ),
-    'gift_label'            => __( '🎁 FREE GIFT', 'kombat-bogo' ),
-    'message_color'         => '#10b981',
+$promobogo_defaults = array_merge(
+    array(
+        'enable_plugin' => 'yes',
+        'message_color' => '#10b981',
+    ),
+    promobogo_default_texts()
 );
 $promobogo_settings = wp_parse_args( $promobogo_settings, $promobogo_defaults );
+// Empty fields fall back to the default text.
+foreach ( promobogo_default_texts() as $promobogo_key => $promobogo_default ) {
+    if ( '' === trim( (string) $promobogo_settings[ $promobogo_key ] ) ) {
+        $promobogo_settings[ $promobogo_key ] = $promobogo_default;
+    }
+}
 ?>
 
 <div class="wrap promobogo-wrap">
@@ -30,6 +35,12 @@ $promobogo_settings = wp_parse_args( $promobogo_settings, $promobogo_defaults );
     <?php if ( isset( $_GET['message'] ) && sanitize_key( wp_unslash( $_GET['message'] ) ) === 'saved' ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
         <div class="notice notice-success is-dismissible">
             <p><?php esc_html_e( 'Settings saved successfully!', 'kombat-bogo' ); ?></p>
+        </div>
+    <?php endif; ?>
+
+    <?php if ( isset( $_GET['message'] ) && sanitize_key( wp_unslash( $_GET['message'] ) ) === 'save_error' ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+        <div class="notice notice-error is-dismissible">
+            <p><?php esc_html_e( 'The settings could not be saved to the database. Please check your database or contact your host.', 'kombat-bogo' ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -101,6 +112,30 @@ $promobogo_settings = wp_parse_args( $promobogo_settings, $promobogo_defaults );
                         <input type="text" name="gift_label" id="gift_label" class="regular-text"
                                value="<?php echo esc_attr( $promobogo_settings['gift_label'] ); ?>">
                         <p class="description"><?php esc_html_e( 'Label displayed next to the gift product in the cart.', 'kombat-bogo' ); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="free_text"><?php esc_html_e( 'Free price text', 'kombat-bogo' ); ?></label></th>
+                    <td>
+                        <input type="text" name="free_text" id="free_text" class="regular-text"
+                               value="<?php echo esc_attr( $promobogo_settings['free_text'] ); ?>">
+                        <p class="description"><?php esc_html_e( 'Shown instead of the price of the gift product.', 'kombat-bogo' ); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="savings_label"><?php esc_html_e( 'Savings label', 'kombat-bogo' ); ?></label></th>
+                    <td>
+                        <input type="text" name="savings_label" id="savings_label" class="regular-text"
+                               value="<?php echo esc_attr( $promobogo_settings['savings_label'] ); ?>">
+                        <p class="description"><?php esc_html_e( 'Row shown under the order total in cart and checkout.', 'kombat-bogo' ); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="status_label"><?php esc_html_e( 'Status label', 'kombat-bogo' ); ?></label></th>
+                    <td>
+                        <input type="text" name="status_label" id="status_label" class="regular-text"
+                               value="<?php echo esc_attr( $promobogo_settings['status_label'] ); ?>">
+                        <p class="description"><?php esc_html_e( 'Name of the line shown under the gift product in the cart.', 'kombat-bogo' ); ?></p>
                     </td>
                 </tr>
             </table>

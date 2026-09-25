@@ -4,7 +4,7 @@ Tags: woocommerce, bogo, buy one get one, promotions, discounts
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,15 @@ Yes, the plugin declares full compatibility with WooCommerce's High-Performance 
 5. Gift automatically added to cart with FREE badge
 
 == Changelog ==
+
+= 1.2.2 =
+* Fix: settings with emoji were not saved on databases using the utf8 charset (instead of utf8mb4)
+* Settings page now shows an error if saving to the database fails
+
+= 1.2.1 =
+* Fix: the gift badge, the "FREE" price text, the savings row and the order line now use the texts from Settings
+* New settings fields: free price text, savings label, status label
+* Fix: empty settings fields fall back to the default text
 
 = 1.2.0 =
 * Added a 'Kombat BOGO PRO' info box on the settings page and a 'Go PRO' link on the plugins list
