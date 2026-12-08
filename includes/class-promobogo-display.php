@@ -82,7 +82,8 @@ class PromoBOGO_Display {
             return;
         }
 
-        $message_template = promobogo_get_text( 'product_message' );
+        $settings = get_option( 'promobogo_settings', array() );
+        $message_template = $settings['product_message'] ?? __( '🎁 Buy {buy_qty} and get {get_qty} FREE!', 'kombat-bogo' );
 
         // Replace placeholders
         $message = str_replace(
@@ -117,13 +118,15 @@ class PromoBOGO_Display {
             return;
         }
 
+        $settings = get_option( 'promobogo_settings', array() );
+
         if ( $progress['achieved'] && $progress['remaining'] === 0 ) {
             // Gift activated
-            $message = promobogo_get_text( 'cart_message_success' );
+            $message = $settings['cart_message_success'] ?? __( '🎉 Congratulations! You\'ve unlocked your free gift!', 'kombat-bogo' );
             $class = 'promobogo-cart-success';
         } else {
             // Progress
-            $message_template = promobogo_get_text( 'cart_message_progress' );
+            $message_template = $settings['cart_message_progress'] ?? __( '🎁 Add {remaining} more to get your free gift!', 'kombat-bogo' );
             $message = str_replace(
                 array( '{remaining}', '{buy_qty}', '{get_qty}' ),
                 array( $progress['remaining'], $progress['needed'], $progress['rule']['get_qty'] ),

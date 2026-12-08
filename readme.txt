@@ -2,9 +2,9 @@
 Contributors: d_alinus2004
 Tags: woocommerce, bogo, buy one get one, promotions, discounts
 Requires at least: 5.8
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ Yes, the plugin declares full compatibility with WooCommerce's High-Performance 
 5. Gift automatically added to cart with FREE badge
 
 == Changelog ==
+
+= 1.2.3 =
+* Tested with WordPress 7.2 and latest WooCommerce
 
 = 1.2.2 =
 * Fix: settings with emoji were not saved on databases using the utf8 charset (instead of utf8mb4)

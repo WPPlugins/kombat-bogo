@@ -182,10 +182,10 @@ class PromoBOGO_Cart {
         }
 
         $settings = get_option( 'promobogo_settings', array() );
-        $gift_label = promobogo_get_text( 'gift_label' );
+        $gift_label = $settings['gift_label'] ?? __( '🎁 FREE GIFT', 'kombat-bogo' );
 
         $item_data[] = array(
-            'key'     => promobogo_get_text( 'status_label' ),
+            'key'     => __( 'Status', 'kombat-bogo' ),
             'value'   => esc_html( $gift_label ),
             'display' => '<strong style="color: ' . esc_attr( $settings['message_color'] ?? '#10b981' ) . ';">' . esc_html( $gift_label ) . '</strong>',
         );
@@ -250,7 +250,7 @@ class PromoBOGO_Cart {
         $settings = get_option( 'promobogo_settings', array() );
         $color = $settings['message_color'] ?? '#10b981';
 
-        $badge = '<span class="promobogo-gift-badge" style="display:inline-block;margin-left:8px;padding:3px 10px;background:' . esc_attr( $color ) . ';color:white;border-radius:12px;font-size:11px;font-weight:700;letter-spacing:0.5px;vertical-align:middle;">' . esc_html( promobogo_get_text( 'gift_label' ) ) . '</span>';
+        $badge = '<span class="promobogo-gift-badge" style="display:inline-block;margin-left:8px;padding:3px 10px;background:' . esc_attr( $color ) . ';color:white;border-radius:12px;font-size:11px;font-weight:700;letter-spacing:0.5px;vertical-align:middle;">🎁 ' . esc_html__( 'FREE GIFT', 'kombat-bogo' ) . '</span>';
 
         return $product_name . $badge;
     }
@@ -276,14 +276,14 @@ class PromoBOGO_Cart {
 
         $original_price = $product->get_regular_price();
         if ( ! $original_price ) {
-            return '<strong style="color:#10b981;">' . esc_html( promobogo_get_text( 'free_text' ) ) . '</strong>';
+            return '<strong style="color:#10b981;">' . esc_html__( 'FREE', 'kombat-bogo' ) . '</strong>';
         }
 
         $settings = get_option( 'promobogo_settings', array() );
         $color = $settings['message_color'] ?? '#10b981';
 
         return '<del style="opacity:0.6;">' . wc_price( $original_price ) . '</del> '
-             . '<strong style="color:' . esc_attr( $color ) . ';">' . esc_html( promobogo_get_text( 'free_text' ) ) . '</strong>';
+             . '<strong style="color:' . esc_attr( $color ) . ';">' . esc_html__( 'FREE', 'kombat-bogo' ) . '</strong>';
     }
 
     /**
@@ -312,11 +312,11 @@ class PromoBOGO_Cart {
         $color = $settings['message_color'] ?? '#10b981';
 
         if ( $original_subtotal <= 0 ) {
-            return '<strong style="color:' . esc_attr( $color ) . ';">' . esc_html( promobogo_get_text( 'free_text' ) ) . '</strong>';
+            return '<strong style="color:' . esc_attr( $color ) . ';">' . esc_html__( 'FREE', 'kombat-bogo' ) . '</strong>';
         }
 
         return '<del style="opacity:0.6;">' . wc_price( $original_subtotal ) . '</del><br>'
-             . '<strong style="color:' . esc_attr( $color ) . ';">' . esc_html( promobogo_get_text( 'free_text' ) ) . '</strong>';
+             . '<strong style="color:' . esc_attr( $color ) . ';">' . esc_html__( 'FREE', 'kombat-bogo' ) . '</strong>';
     }
 
     /**
@@ -360,8 +360,8 @@ class PromoBOGO_Cart {
         $color = $settings['message_color'] ?? '#10b981';
         ?>
         <tr class="promobogo-savings-row">
-            <th><?php echo esc_html( promobogo_get_text( 'savings_label' ) ); ?></th>
-            <td data-title="<?php echo esc_attr( promobogo_get_text( 'savings_label' ) ); ?>">
+            <th><?php esc_html_e( '🎁 You saved', 'kombat-bogo' ); ?></th>
+            <td data-title="<?php esc_attr_e( 'You saved', 'kombat-bogo' ); ?>">
                 <strong style="color: <?php echo esc_attr( $color ); ?>; font-size: 16px;">
                     <?php echo wp_kses_post( wc_price( $savings ) ); ?>
                 </strong>
@@ -383,7 +383,7 @@ class PromoBOGO_Cart {
         $color = $settings['message_color'] ?? '#10b981';
         ?>
         <tr class="promobogo-savings-row">
-            <th><?php echo esc_html( promobogo_get_text( 'savings_label' ) ); ?></th>
+            <th><?php esc_html_e( '🎁 You saved', 'kombat-bogo' ); ?></th>
             <td>
                 <strong style="color: <?php echo esc_attr( $color ); ?>; font-size: 16px;">
                     <?php echo wp_kses_post( wc_price( $savings ) ); ?>
@@ -404,7 +404,7 @@ class PromoBOGO_Cart {
     public function save_gift_meta_to_order( $item, $cart_item_key, $values, $order ) {
         if ( ! empty( $values['promobogo_gift'] ) ) {
             $item->add_meta_data( '_promobogo_gift', 'yes', true );
-            $item->add_meta_data( wp_encode_emoji( __( '🎁 Type', 'kombat-bogo' ) ), wp_encode_emoji( promobogo_get_text( 'gift_label' ) ), true );
+            $item->add_meta_data( __( '🎁 Type', 'kombat-bogo' ), __( 'FREE GIFT (BOGO)', 'kombat-bogo' ), true );
         }
     }
 

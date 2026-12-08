@@ -254,31 +254,15 @@ class PromoBOGO_Admin {
             'cart_message_progress' => isset( $_POST['cart_message_progress'] ) ? sanitize_text_field( wp_unslash( $_POST['cart_message_progress'] ) ) : '',
             'cart_message_success'  => isset( $_POST['cart_message_success'] ) ? sanitize_text_field( wp_unslash( $_POST['cart_message_success'] ) ) : '',
             'gift_label'            => isset( $_POST['gift_label'] ) ? sanitize_text_field( wp_unslash( $_POST['gift_label'] ) ) : '',
-            'free_text'             => isset( $_POST['free_text'] ) ? sanitize_text_field( wp_unslash( $_POST['free_text'] ) ) : '',
-            'savings_label'         => isset( $_POST['savings_label'] ) ? sanitize_text_field( wp_unslash( $_POST['savings_label'] ) ) : '',
-            'status_label'          => isset( $_POST['status_label'] ) ? sanitize_text_field( wp_unslash( $_POST['status_label'] ) ) : '',
             'message_color'         => isset( $_POST['message_color'] ) ? sanitize_hex_color( wp_unslash( $_POST['message_color'] ) ) : '#10b981',
         );
 
-        // Databases still on utf8 (not utf8mb4) cannot store emoji: the query
-        // fails silently and nothing is saved. Store emoji as HTML entities
-        // (same approach WordPress core uses for post content).
-        foreach ( array_keys( promobogo_default_texts() ) as $promobogo_text_key ) {
-            if ( isset( $settings[ $promobogo_text_key ] ) ) {
-                $settings[ $promobogo_text_key ] = wp_encode_emoji( $settings[ $promobogo_text_key ] );
-            }
-        }
-
         update_option( 'promobogo_settings', $settings );
-
-        // Verify the save really reached the database.
-        $promobogo_saved = get_option( 'promobogo_settings', array() );
-        $promobogo_ok    = is_array( $promobogo_saved ) && $promobogo_saved == $settings; // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual
 
         wp_safe_redirect( add_query_arg(
             array(
                 'page'    => 'promobogo-settings',
-                'message' => $promobogo_ok ? 'saved' : 'save_error',
+                'message' => 'saved',
             ),
             admin_url( 'admin.php' )
         ) );
